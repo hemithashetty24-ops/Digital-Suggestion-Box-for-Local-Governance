@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}CivicConnect · Bengaluru{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">YOUR CITY. YOUR VOICE.</span><h1>Make Bengaluru<br><em>better, together.</em></h1>
+ <p>Report civic issues, share suggestions and follow the progress of your complaint from one simple place.</p>
+ <div class="hero-actions"><a class="btn primary" href="{{ url_for('register') }}">Raise a complaint <span>→</span></a><a class="btn secondary" href="{{ url_for('track') }}">Track a complaint</a></div>
+ <div class="hero-note">A demo platform concept for more responsive civic services.</div></div>
+ <div class="hero-art"><div class="sun"></div><div class="city"><i></i><i></i><i></i><i></i><i></i></div><div class="road"></div><div class="hero-card"><b>One city. Many voices.</b><span>Every report can make a difference.</span></div></div>
+</section>
+<section class="section-head"><div><span class="eyebrow">CONNECTED SERVICES</span><h2>Choose the right department</h2></div><p>Complaints are routed to the relevant demo department workspace.</p></section>
+<div class="dept-grid">
+{% for dept, cats in departments.items() if dept != 'Other Civic Services' %}
+ <article class="dept-card"><div class="dept-icon">{{ loop.index }}</div><h3>{{ dept }}</h3><p>{{ cats|join(" · ") }}</p></article>
+{% endfor %}
+</div>
+<section class="steps"><div><span class="eyebrow">HOW IT WORKS</span><h2>From report to resolution</h2></div><div class="step-grid"><article><b>01</b><h3>Submit</h3><p>Describe the issue, choose a department and share its location.</p></article><article><b>02</b><h3>Route</h3><p>The complaint appears in the selected department's dashboard.</p></article><article><b>03</b><h3>Follow up</h3><p>Track status changes and updates using your tracking ID.</p></article></div></section>
+{% endblock %}

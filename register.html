@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Create account · CivicConnect{% endblock %}
+{% block content %}<div class="auth-wrap single"><section class="auth-card"><span class="eyebrow">JOIN THE COMMUNITY</span><h1>Create citizen account</h1><p>Register to submit and track civic complaints.</p>
+<form method="post"><label>Full name<input name="name" required maxlength="100"></label><label>Email address<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="8" required><small>At least 8 characters.</small></label><button class="btn primary full">Create account <span>→</span></button></form><p class="muted">Already registered? <a href="{{ url_for('login') }}">Login</a></p></section></div>{% endblock %}

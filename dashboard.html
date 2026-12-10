@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Dashboard · CivicConnect{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">{{ session.get('role','')|upper }} WORKSPACE</span><h1>Hello, {{ session.get('name') }}.</h1><p>
+{% if session.get('role') == 'department' %}Showing complaints assigned to {{ session.get('department') }}.{% elif session.get('role') == 'admin' %}Overview of all civic complaints across departments.{% else %}Here are the complaints you have submitted.{% endif %}</p></div>
+{% if session.get('role') == 'citizen' %}<a class="btn primary" href="{{ url_for('new_complaint') }}">＋ New complaint</a>{% endif %}</div>
+<div class="stats-row"><div class="stat"><span>Total visible complaints</span><b>{{ complaints|length }}</b></div><div class="stat"><span>Workspace</span><b>{{ session.get('department') or session.get('role')|title }}</b></div><div class="stat"><span>City</span><b>Bengaluru</b></div></div>
+<section class="panel"><div class="panel-head"><h2>Complaint register</h2><a href="{{ url_for('track') }}">Public tracking →</a></div>
+{% if complaints %}<div class="table-wrap"><table><thead><tr><th>Tracking ID</th><th>Complaint</th><th>Department</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>
+{% for c in complaints %}<tr><td><strong>{{ c.tracking_id }}</strong>{% if session.get('role') != 'citizen' %}<small>{{ c.citizen_name }}</small>{% endif %}</td><td>{{ c.title }}<small>{{ c.category }}</small></td><td>{{ c.department }}</td><td><span class="status {{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td><td>{{ c.created_at }}</td><td><a class="table-link" href="{{ url_for('complaint_detail', complaint_id=c.id) }}">Open →</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><div>◎</div><h3>No complaints yet</h3><p>When complaints are submitted to this workspace, they will appear here.</p>{% if session.get('role') == 'citizen' %}<a class="btn primary" href="{{ url_for('new_complaint') }}">Submit your first complaint</a>{% endif %}</div>{% endif %}
+</section>{% endblock %}

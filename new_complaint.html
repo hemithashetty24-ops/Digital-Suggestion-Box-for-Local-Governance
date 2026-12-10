@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}New complaint · CivicConnect{% endblock %}
+{% block content %}<div class="form-layout"><section><span class="eyebrow">CITIZEN SERVICES</span><h1>Raise a complaint</h1><p class="lead">Give a clear description so the right department can understand the issue.</p>
+<form class="form-card" method="post" enctype="multipart/form-data">
+<label>Department<select name="department" id="department" required><option value="">Select department</option>{% for dept in departments %}<option value="{{ dept }}">{{ dept }}</option>{% endfor %}</select></label>
+<label>Complaint category<select name="category" id="category" required><option value="">Choose department first</option></select></label>
+<label>Short title<input name="title" maxlength="140" required placeholder="e.g. Streetlight not working"></label>
+<label>Description<textarea name="description" rows="6" required placeholder="Explain what happened, where and when..."></textarea><small>Please keep the description respectful. Insulting or abusive language will block submission.</small></label>
+<label>Location<input name="location" id="location" required placeholder="Street, area, landmark, Bengaluru"></label>
+<div class="gps-row"><button class="btn secondary small" type="button" id="gps-button">◎ Use my current location</button><span id="gps-status">Location permission is optional.</span></div>
+<input type="hidden" name="latitude" id="latitude"><input type="hidden" name="longitude" id="longitude">
+<label>Attach photo <span class="optional">Optional · max 5 MB</span><input type="file" name="photo" accept="image/*"></label>
+<button class="btn primary full">Submit complaint <span>→</span></button>
+</form></section><aside class="side-note"><div class="note-icon">✳</div><h3>What happens next?</h3><p>Your complaint is sent to the selected department's demo dashboard. You'll receive a unique tracking ID after submission.</p><hr><b>Good complaint descriptions</b><ul><li>Describe the issue clearly.</li><li>Mention a nearby landmark.</li><li>Include when you noticed it.</li><li>Use respectful language.</li></ul></aside></div>
+<script type="application/json" id="department-data">{{ departments|tojson }}</script>{% endblock %}

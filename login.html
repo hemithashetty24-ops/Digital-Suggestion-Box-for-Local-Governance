@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Login · CivicConnect{% endblock %}
+{% block content %}<div class="auth-wrap"><section class="auth-card"><span class="eyebrow">WELCOME BACK</span><h1>Sign in</h1><p>Citizens, department teams and administrators use this login.</p>
+<form method="post"><label>Email address<input type="email" name="email" required placeholder="you@example.com"></label><label>Password<input type="password" name="password" required placeholder="Enter your password"></label><button class="btn primary full">Login <span>→</span></button></form>
+<p class="muted">New citizen? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section><aside class="auth-aside"><div class="big-number">07</div><h2>Department workspaces</h2><p>Each department account sees only the complaints assigned to its own department. Admin accounts can see all complaints.</p></aside></div>{% endblock %}
